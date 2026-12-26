@@ -15,6 +15,9 @@ public class EngineProject : Project
             Optimization.Debug | Optimization.Release | Optimization.Retail
         ));
         SourceRootPath = @"[project.SharpmakeCsPath]\Source";
+        // Shader sources under Source/Shaders are listed in Solution Explorer (Sharpmake mirrors disk folders).
+        SourceFilesExtensions.Add(".hlsl");
+        SourceFilesExtensions.Add(".hlsli");
         IsFileNameToLower = false;
         IsTargetFileNameToLower = false;
     }
