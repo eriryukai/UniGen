@@ -1,0 +1,52 @@
+using System;
+using Sharpmake;
+
+[module: Sharpmake.Include("ThirdParty/ThirdParty.sharpmake.cs")]
+
+[Sharpmake.Generate]
+public class EngineProject : Project
+{
+    public EngineProject()
+    {
+        Name = "Engine";
+        AddTargets(new Target(
+            Platform.win64,
+            DevEnv.vs2026,
+            Optimization.Debug | Optimization.Release | Optimization.Retail
+        ));
+        SourceRootPath = @"[project.SharpmakeCsPath]\Source";
+        IsFileNameToLower = false;
+        IsTargetFileNameToLower = false;
+    }
+
+    [Configure()]
+    public void ConfigureAll(Configuration conf, Target target)
+    {
+        conf.SolutionFolder = "Engine";
+        conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.ProjectPath = @"[project.SharpmakeCsPath]\Intermediate\ProjectFiles";
+        conf.TargetPath = @"[project.SharpmakeCsPath]\Binaries\[target.Platform]\[conf.Name]";
+        conf.IntermediatePath = @"[project.SharpmakeCsPath]\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
+
+        if (target.Platform == Platform.win64)
+            conf.Options.Add(Options.Vc.Linker.SubSystem.Windows);
+
+        // Nuget Dependencies
+        conf.ReferencesByNuGetPackage.Add("Microsoft.Direct3D.D3D12", "1.621.0");
+
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\Source");
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\ThirdParty\glfw\include");
+        conf.AddPrivateDependency<GlfwProject>(target);
+        conf.AddPrivateDependency<DirectX12Project>(target);
+
+        // Platform defines for the multi-platform entry point (Launch.cpp).
+        if (target.Platform == Platform.win64)
+        {
+            conf.Defines.Add("MORTAR_PLATFORM_WINDOWS");
+            conf.ExportDefines.Add("MORTAR_PLATFORM_WINDOWS");
+        }
+
+        conf.Options.Add(Options.Vc.General.PlatformToolset.v145);
+        conf.Options.Add(Options.Vc.Compiler.CppLanguageStandard.Latest);
+    }
+}
