@@ -1,8 +1,12 @@
 #pragma once
 #include <memory>
 
+#include "OS/Window/Window.h"
+
 struct ApplicationSpecification
 {
+	const char* WindowTitle = "";
+	int WindowHeight, WindowWidth;
 };
 
 class Application
@@ -25,4 +29,5 @@ private:
 	ApplicationSpecification m_Specification;
 	static Application* s_Instance;
 	bool bIsApplicationRunning = true;
+	std::unique_ptr<Window> m_Window;
 };

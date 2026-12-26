@@ -1,27 +1,230 @@
 using Sharpmake;
 
 [Sharpmake.Generate]
-public class GlfwProject : Project
+public class SDL3Project : Project
 {
-    public GlfwProject()
+    public SDL3Project()
     {
-        Name = "glfw";
+        Name = "SDL3";
         AddTargets(new Target(
             Platform.win64,
             DevEnv.vs2026,
             Optimization.Debug | Optimization.Release | Optimization.Retail
         ));
 
-        SourceRootPath = @"[project.SharpmakeCsPath]\glfw\src";
+        SourceRootPath = @"[project.SharpmakeCsPath]\SDL\src";
         IsFileNameToLower = false;
         IsTargetFileNameToLower = false;
 
-        SourceFilesExclude.Add(
-            "cocoa_init.m", "cocoa_joystick.m", "cocoa_monitor.m", "cocoa_window.m", "nsgl_context.m",
-            "cocoa_time.c",
-            "linux_joystick.c", "posix_module.c", "posix_poll.c", "posix_thread.c", "posix_time.c", "macos_time.c",
-            "wl_init.c", "wl_monitor.c", "wl_window.c",
-            "x11_init.c", "x11_monitor.c", "x11_window.c", "xkb_unicode.c", "glx_context.c"
+        // Only Windows sources are compiled. Apple (.m/.mm), precompiled-header stubs and the
+        // SDL_test helper library are left out.
+        SourceFilesExcludeRegex.Add(
+            @"\.mm?$",
+            @"[/\\]pch(_cpp)?\.c(pp)?$",
+            @"[/\\]audio[/\\]aaudio[/\\]",
+            @"[/\\]audio[/\\]alsa[/\\]",
+            @"[/\\]audio[/\\]coreaudio[/\\]",
+            @"[/\\]audio[/\\]dos[/\\]",
+            @"[/\\]audio[/\\]dsp[/\\]",
+            @"[/\\]audio[/\\]emscripten[/\\]",
+            @"[/\\]audio[/\\]haiku[/\\]",
+            @"[/\\]audio[/\\]jack[/\\]",
+            @"[/\\]audio[/\\]n3ds[/\\]",
+            @"[/\\]audio[/\\]netbsd[/\\]",
+            @"[/\\]audio[/\\]ngage[/\\]",
+            @"[/\\]audio[/\\]ohaudio[/\\]",
+            @"[/\\]audio[/\\]openslES[/\\]",
+            @"[/\\]audio[/\\]pipewire[/\\]",
+            @"[/\\]audio[/\\]ps2[/\\]",
+            @"[/\\]audio[/\\]psp[/\\]",
+            @"[/\\]audio[/\\]pulseaudio[/\\]",
+            @"[/\\]audio[/\\]qnx[/\\]",
+            @"[/\\]audio[/\\]sndio[/\\]",
+            @"[/\\]audio[/\\]vita[/\\]",
+            @"[/\\]camera[/\\]android[/\\]",
+            @"[/\\]camera[/\\]coremedia[/\\]",
+            @"[/\\]camera[/\\]emscripten[/\\]",
+            @"[/\\]camera[/\\]openharmony[/\\]",
+            @"[/\\]camera[/\\]pipewire[/\\]",
+            @"[/\\]camera[/\\]v4l2[/\\]",
+            @"[/\\]camera[/\\]vita[/\\]",
+            @"[/\\]core[/\\]android[/\\]",
+            @"[/\\]core[/\\]dos[/\\]",
+            @"[/\\]core[/\\]freebsd[/\\]",
+            @"[/\\]core[/\\]gdk[/\\]",
+            @"[/\\]core[/\\]haiku[/\\]",
+            @"[/\\]core[/\\]linux[/\\]",
+            @"[/\\]core[/\\]macos[/\\]",
+            @"[/\\]core[/\\]ngage[/\\]",
+            @"[/\\]core[/\\]openbsd[/\\]",
+            @"[/\\]core[/\\]openharmony[/\\]",
+            @"[/\\]core[/\\]unix[/\\]",
+            @"[/\\]dialog[/\\]android[/\\]",
+            @"[/\\]dialog[/\\]cocoa[/\\]",
+            @"[/\\]dialog[/\\]dummy[/\\]",
+            @"[/\\]dialog[/\\]emscripten[/\\]",
+            @"[/\\]dialog[/\\]haiku[/\\]",
+            @"[/\\]dialog[/\\]unix[/\\]",
+            @"[/\\]filesystem[/\\]android[/\\]",
+            @"[/\\]filesystem[/\\]cocoa[/\\]",
+            @"[/\\]filesystem[/\\]dos[/\\]",
+            @"[/\\]filesystem[/\\]dummy[/\\]",
+            @"[/\\]filesystem[/\\]emscripten[/\\]",
+            @"[/\\]filesystem[/\\]gdk[/\\]",
+            @"[/\\]filesystem[/\\]haiku[/\\]",
+            @"[/\\]filesystem[/\\]n3ds[/\\]",
+            @"[/\\]filesystem[/\\]ngage[/\\]",
+            @"[/\\]filesystem[/\\]openharmony[/\\]",
+            @"[/\\]filesystem[/\\]posix[/\\]",
+            @"[/\\]filesystem[/\\]ps2[/\\]",
+            @"[/\\]filesystem[/\\]psp[/\\]",
+            @"[/\\]filesystem[/\\]riscos[/\\]",
+            @"[/\\]filesystem[/\\]unix[/\\]",
+            @"[/\\]filesystem[/\\]vita[/\\]",
+            @"[/\\]gpu[/\\]metal[/\\]",
+            @"[/\\]gpu[/\\]webgpu[/\\]",
+            @"[/\\]haptic[/\\]android[/\\]",
+            @"[/\\]haptic[/\\]darwin[/\\]",
+            @"[/\\]haptic[/\\]linux[/\\]",
+            @"[/\\]hidapi[/\\]android[/\\]",
+            @"[/\\]hidapi[/\\]dist[/\\]",
+            @"[/\\]hidapi[/\\]documentation[/\\]",
+            @"[/\\]hidapi[/\\]doxygen[/\\]",
+            @"[/\\]hidapi[/\\]hidapi[/\\]",
+            @"[/\\]hidapi[/\\]hidtest[/\\]",
+            @"[/\\]hidapi[/\\]ios[/\\]",
+            @"[/\\]hidapi[/\\]libusb[/\\]",
+            @"[/\\]hidapi[/\\]linux[/\\]",
+            @"[/\\]hidapi[/\\]m4[/\\]",
+            @"[/\\]hidapi[/\\]mac[/\\]",
+            @"[/\\]hidapi[/\\]netbsd[/\\]",
+            @"[/\\]hidapi[/\\]pc[/\\]",
+            @"[/\\]hidapi[/\\]src[/\\]",
+            @"[/\\]hidapi[/\\]subprojects[/\\]",
+            @"[/\\]hidapi[/\\]testgui[/\\]",
+            @"[/\\]hidapi[/\\]udev[/\\]",
+            @"[/\\]hidapi[/\\]windows[/\\]",
+            @"[/\\]io[/\\]io_uring[/\\]",
+            @"[/\\]io[/\\]n3ds[/\\]",
+            @"[/\\]joystick[/\\]android[/\\]",
+            @"[/\\]joystick[/\\]apple[/\\]",
+            @"[/\\]joystick[/\\]bsd[/\\]",
+            @"[/\\]joystick[/\\]darwin[/\\]",
+            @"[/\\]joystick[/\\]dos[/\\]",
+            @"[/\\]joystick[/\\]emscripten[/\\]",
+            @"[/\\]joystick[/\\]haiku[/\\]",
+            @"[/\\]joystick[/\\]hidapi[/\\]steam[/\\]",
+            @"[/\\]joystick[/\\]linux[/\\]",
+            @"[/\\]joystick[/\\]n3ds[/\\]",
+            @"[/\\]joystick[/\\]ps2[/\\]",
+            @"[/\\]joystick[/\\]psp[/\\]",
+            @"[/\\]joystick[/\\]vita[/\\]",
+            @"[/\\]loadso[/\\]dlopen[/\\]",
+            @"[/\\]loadso[/\\]dummy[/\\]",
+            @"[/\\]locale[/\\]android[/\\]",
+            @"[/\\]locale[/\\]dummy[/\\]",
+            @"[/\\]locale[/\\]emscripten[/\\]",
+            @"[/\\]locale[/\\]haiku[/\\]",
+            @"[/\\]locale[/\\]macos[/\\]",
+            @"[/\\]locale[/\\]n3ds[/\\]",
+            @"[/\\]locale[/\\]ngage[/\\]",
+            @"[/\\]locale[/\\]openharmony[/\\]",
+            @"[/\\]locale[/\\]psp[/\\]",
+            @"[/\\]locale[/\\]unix[/\\]",
+            @"[/\\]locale[/\\]vita[/\\]",
+            @"[/\\]main[/\\]dos[/\\]",
+            @"[/\\]main[/\\]emscripten[/\\]",
+            @"[/\\]main[/\\]gdk[/\\]",
+            @"[/\\]main[/\\]ios[/\\]",
+            @"[/\\]main[/\\]n3ds[/\\]",
+            @"[/\\]main[/\\]ngage[/\\]",
+            @"[/\\]main[/\\]openharmony[/\\]",
+            @"[/\\]main[/\\]ps2[/\\]",
+            @"[/\\]main[/\\]psp[/\\]",
+            @"[/\\]misc[/\\]android[/\\]",
+            @"[/\\]misc[/\\]dummy[/\\]",
+            @"[/\\]misc[/\\]emscripten[/\\]",
+            @"[/\\]misc[/\\]haiku[/\\]",
+            @"[/\\]misc[/\\]ios[/\\]",
+            @"[/\\]misc[/\\]macos[/\\]",
+            @"[/\\]misc[/\\]openharmony[/\\]",
+            @"[/\\]misc[/\\]riscos[/\\]",
+            @"[/\\]misc[/\\]unix[/\\]",
+            @"[/\\]misc[/\\]vita[/\\]",
+            @"[/\\]notification[/\\]cocoa[/\\]",
+            @"[/\\]notification[/\\]dummy[/\\]",
+            @"[/\\]notification[/\\]unix[/\\]",
+            @"[/\\]power[/\\]android[/\\]",
+            @"[/\\]power[/\\]emscripten[/\\]",
+            @"[/\\]power[/\\]haiku[/\\]",
+            @"[/\\]power[/\\]linux[/\\]",
+            @"[/\\]power[/\\]macos[/\\]",
+            @"[/\\]power[/\\]n3ds[/\\]",
+            @"[/\\]power[/\\]openharmony[/\\]",
+            @"[/\\]power[/\\]psp[/\\]",
+            @"[/\\]power[/\\]uikit[/\\]",
+            @"[/\\]power[/\\]vita[/\\]",
+            @"[/\\]process[/\\]dummy[/\\]",
+            @"[/\\]process[/\\]posix[/\\]",
+            @"[/\\]render[/\\]gpu[/\\]shaders[/\\]",
+            @"[/\\]render[/\\]metal[/\\]",
+            @"[/\\]render[/\\]ngage[/\\]",
+            @"[/\\]render[/\\]opengles[/\\]",
+            @"[/\\]render[/\\]ps2[/\\]",
+            @"[/\\]render[/\\]psp[/\\]",
+            @"[/\\]render[/\\]vitagxm[/\\]",
+            @"[/\\]sensor[/\\]android[/\\]",
+            @"[/\\]sensor[/\\]coremotion[/\\]",
+            @"[/\\]sensor[/\\]emscripten[/\\]",
+            @"[/\\]sensor[/\\]n3ds[/\\]",
+            @"[/\\]sensor[/\\]vita[/\\]",
+            @"[/\\]test[/\\]",
+            @"[/\\]thread[/\\]dos[/\\]",
+            @"[/\\]thread[/\\]n3ds[/\\]",
+            @"[/\\]thread[/\\]ps2[/\\]",
+            @"[/\\]thread[/\\]psp[/\\]",
+            @"[/\\]thread[/\\]pthread[/\\]",
+            @"[/\\]thread[/\\]vita[/\\]",
+            @"[/\\]time[/\\]dummy[/\\]",
+            @"[/\\]time[/\\]n3ds[/\\]",
+            @"[/\\]time[/\\]ngage[/\\]",
+            @"[/\\]time[/\\]psp[/\\]",
+            @"[/\\]time[/\\]unix[/\\]",
+            @"[/\\]time[/\\]vita[/\\]",
+            @"[/\\]timer[/\\]dos[/\\]",
+            @"[/\\]timer[/\\]haiku[/\\]",
+            @"[/\\]timer[/\\]n3ds[/\\]",
+            @"[/\\]timer[/\\]ngage[/\\]",
+            @"[/\\]timer[/\\]ps2[/\\]",
+            @"[/\\]timer[/\\]psp[/\\]",
+            @"[/\\]timer[/\\]unix[/\\]",
+            @"[/\\]timer[/\\]vita[/\\]",
+            @"[/\\]tray[/\\]cocoa[/\\]",
+            @"[/\\]tray[/\\]dummy[/\\]",
+            @"[/\\]tray[/\\]unix[/\\]",
+            @"[/\\]video[/\\]android[/\\]",
+            @"[/\\]video[/\\]arm[/\\]",
+            @"[/\\]video[/\\]cocoa[/\\]",
+            @"[/\\]video[/\\]directx[/\\]",
+            @"[/\\]video[/\\]dos[/\\]",
+            @"[/\\]video[/\\]emscripten[/\\]",
+            @"[/\\]video[/\\]gdk[/\\]",
+            @"[/\\]video[/\\]haiku[/\\]",
+            @"[/\\]video[/\\]khronos[/\\]",
+            @"[/\\]video[/\\]kmsdrm[/\\]",
+            @"[/\\]video[/\\]n3ds[/\\]",
+            @"[/\\]video[/\\]ngage[/\\]",
+            @"[/\\]video[/\\]openharmony[/\\]",
+            @"[/\\]video[/\\]ps2[/\\]",
+            @"[/\\]video[/\\]psp[/\\]",
+            @"[/\\]video[/\\]qnx[/\\]",
+            @"[/\\]video[/\\]raspberry[/\\]",
+            @"[/\\]video[/\\]riscos[/\\]",
+            @"[/\\]video[/\\]uikit[/\\]",
+            @"[/\\]video[/\\]vita[/\\]",
+            @"[/\\]video[/\\]vivante[/\\]",
+            @"[/\\]video[/\\]wayland[/\\]",
+            @"[/\\]video[/\\]x11[/\\]"
         );
     }
 
@@ -36,17 +239,13 @@ public class GlfwProject : Project
 
         conf.Output = Configuration.OutputType.Lib;
 
-        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\glfw\include");
-        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\glfw\src");
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\SDL\include");
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\SDL\include\build_config");
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\SDL\src");
 
-        conf.Defines.Add("_GLFW_WIN32");
+        conf.Defines.Add("_CRT_SECURE_NO_WARNINGS");
         conf.Defines.Add("UNICODE");
         conf.Defines.Add("_UNICODE");
-        conf.Defines.Add("_CRT_SECURE_NO_WARNINGS");
-
-        conf.LibraryFiles.Add("gdi32.lib");
-        conf.LibraryFiles.Add("user32.lib");
-        conf.LibraryFiles.Add("shell32.lib");
 
         conf.Options.Add(Options.Vc.General.PlatformToolset.v145);
     }

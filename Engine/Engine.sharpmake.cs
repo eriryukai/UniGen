@@ -35,8 +35,9 @@ public class EngineProject : Project
         conf.ReferencesByNuGetPackage.Add("Microsoft.Direct3D.D3D12", "1.621.0");
 
         conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\Source");
-        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\ThirdParty\glfw\include");
-        conf.AddPrivateDependency<GlfwProject>(target);
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\ThirdParty\SDL\include");
+        conf.AddPrivateDependency<SDL3Project>(target);
+        conf.LibraryFiles.Add("user32.lib", "gdi32.lib", "winmm.lib", "imm32.lib", "ole32.lib", "oleaut32.lib", "version.lib", "setupapi.lib", "advapi32.lib", "shell32.lib", "gameinput.lib");
         conf.AddPrivateDependency<DirectX12Project>(target);
 
         // Platform defines for the multi-platform entry point (Launch.cpp).

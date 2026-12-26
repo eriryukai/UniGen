@@ -13,6 +13,9 @@ int WINAPI WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance, _
 	(void)nCmdShow;
 
 	ApplicationSpecification Spec;
+	Spec.WindowHeight = 720;
+	Spec.WindowWidth = 1280;
+	Spec.WindowTitle = "UniGen";
 	Application* App = new Application(Spec);
 	if (!App)
 	{
