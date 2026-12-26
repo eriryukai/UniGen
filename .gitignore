@@ -1,0 +1,35 @@
+# Build output (Sharpmake/MSBuild intermediate and binaries; folder case varies in the tree)
+Engine/[Ii]ntermediate/
+Engine/[Bb]inaries/
+MEX.slnx
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+*.tlog
+*.recipe
+*.lastbuildstate
+*.log
+*.binlog
+
+# NuGet packages restored by Visual Studio/MSBuild
+packages/
+
+# Visual Studio per-user and cache state
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sdf
+*.ipch
+*.VC.db
+*.VC.db-shm
+*.VC.db-wal
+*.VC.opendb
+
+# Sharpmake / .NET tool output
+Engine/ThirdParty/Sharpmake/**/bin/
+Engine/ThirdParty/Sharpmake/**/obj/
