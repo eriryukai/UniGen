@@ -1,6 +1,9 @@
+using System.Linq;
 using Sharpmake;
 
+[module: Sharpmake.Include(@"Engine/Build/TargetTypes.sharpmake.cs")]
 [module: Sharpmake.Include(@"Engine/Engine.sharpmake.cs")]
+[module: Sharpmake.Include(@"Engine/Editor/Editor.sharpmake.cs")]
 
 [Sharpmake.Generate]
 public class UniGenSolution : Sharpmake.Solution
@@ -23,6 +26,9 @@ public class UniGenSolution : Sharpmake.Solution
         conf.SolutionFileName = "[solution.Name]";
         conf.SolutionPath = @"[solution.SharpmakeCsPath]";
         conf.AddProject<EngineProject>(target);
+        // C# projects have no Retail configuration, so Retail builds them as Release.
+        var optimization = target.Optimization == Optimization.Retail ? Optimization.Release : target.Optimization;
+        conf.AddProject<EditorProject>(TargetTypes.GetCSharpTarget(optimization).Single(t => t.DevEnv == target.DevEnv));
     }
 }
 
