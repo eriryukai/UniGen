@@ -53,6 +53,18 @@ void Window::Close()
 	}
 }
 
+HWND Window::GetWindowHWND(SDL_Window* window)
+{
+	SDL_PropertiesID props = SDL_GetWindowProperties(window);
+	if (!props) {
+		return nullptr;
+	}
+
+	return static_cast<HWND>(
+		SDL_GetPointerProperty(props, SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr)
+		);
+}
+
 bool Window::CreateNativeWindow()
 {
 	SDL_WindowFlags Flags = m_Specification.Flags;

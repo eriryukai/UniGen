@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include <Windows.h>
 
 struct WindowSpecification
 {
@@ -27,6 +28,8 @@ public:
 	bool ShouldClose() const { return m_ShouldClose; }
 	SDL_Window* GetNativeWindow() const { return m_Window; }
 	const WindowSpecification& GetSpecification() const { return m_Specification; }
+
+	HWND GetWindowHWND(SDL_Window* window);
 
 private:
 	bool CreateNativeWindow();

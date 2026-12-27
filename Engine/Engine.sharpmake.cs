@@ -33,6 +33,8 @@ public class EngineProject : Project
 
         if (target.Platform == Platform.win64)
             conf.Options.Add(Options.Vc.Linker.SubSystem.Windows);
+            conf.Defines.Add("UNICODE");
+            conf.Defines.Add("_UNICODE");
 
         // Nuget Dependencies
         conf.ReferencesByNuGetPackage.Add("Microsoft.Direct3D.D3D12", "1.621.0");
@@ -42,6 +44,7 @@ public class EngineProject : Project
         conf.AddPrivateDependency<SDL3Project>(target);
         conf.LibraryFiles.Add("user32.lib", "gdi32.lib", "winmm.lib", "imm32.lib", "ole32.lib", "oleaut32.lib", "version.lib", "setupapi.lib", "advapi32.lib", "shell32.lib", "gameinput.lib");
         conf.AddPrivateDependency<DirectX12Project>(target);
+        conf.AddPrivateDependency<GLMProject>(target);
 
         // Platform defines for the multi-platform entry point (Launch.cpp).
         if (target.Platform == Platform.win64)
@@ -49,6 +52,10 @@ public class EngineProject : Project
             conf.Defines.Add("MORTAR_PLATFORM_WINDOWS");
             conf.ExportDefines.Add("MORTAR_PLATFORM_WINDOWS");
         }
+
+        //@TODO: Build a shader compilation pipeline. Currently, we hardcoded the shader to compile as a post build step.
+        conf.EventPostBuild.Add(@"fxc /nologo /T vs_5_0 /E VSMain /Fo ""$(OutDir)shaders_VSMain.cso"" ""[project.SharpmakeCsPath]\Source\Shaders\shaders.hlsl""");
+        conf.EventPostBuild.Add(@"fxc /nologo /T ps_5_0 /E PSMain /Fo ""$(OutDir)shaders_PSMain.cso"" ""[project.SharpmakeCsPath]\Source\Shaders\shaders.hlsl""");
 
         conf.Options.Add(Options.Vc.General.PlatformToolset.v145);
         conf.Options.Add(Options.Vc.Compiler.CppLanguageStandard.Latest);

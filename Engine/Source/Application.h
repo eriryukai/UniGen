@@ -1,7 +1,8 @@
 #pragma once
 #include <memory>
 
-#include "OS/Window/Window.h"
+class Window;
+class Renderer;
 
 struct ApplicationSpecification
 {
@@ -25,9 +26,13 @@ public:
 	virtual void Uninitialize();
 
 	void Close();
+
+	Window* GetWindow()const { return m_Window.get(); }
 private:
 	ApplicationSpecification m_Specification;
 	static Application* s_Instance;
 	bool bIsApplicationRunning = true;
 	std::unique_ptr<Window> m_Window;
+	std::unique_ptr<Renderer> m_Renderer;
+
 };
