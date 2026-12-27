@@ -1,5 +1,9 @@
 #pragma once
 
+#include <memory>
+
+class GraphicFactory;
+
 class Renderer
 {
 public:
@@ -17,4 +21,10 @@ public:
 	void Present();
 	// Flip the screen from back-buffer to front buffer
 	void Flip();
+
+	void DrawTriangle();
+
+protected:
+	void InitializeFactory();
+	std::unique_ptr<GraphicFactory> m_GraphicFactory;
 };
