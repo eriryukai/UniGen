@@ -1,10 +1,17 @@
 #include "Application.h"
 #include "OS/Window/Window.h"
+#include "Core/FileSystem.h"
 #include "RHI/Renderer.h"
 #include <chrono>
 #include "Project/Project.h"
 #include "Project/ProjectSerializer.h"
+#include <cstdio>
+#include <filesystem>
+#include <format>
 #include <print>
+
+// Project path specified as root directory of project (Hardcoded to Samples/Blank)
+std::string_view projectPath = "Blank";
 
 Application* Application::s_Instance = nullptr;
 
@@ -84,14 +91,35 @@ void Application::Close()
 
 void Application::OpenProject()
 {
-	std::shared_ptr<Project> project = std::make_unique<Project>();
-	//@TODO: Find project on runtime mode(package) and editor mode(.ugproject). By default, the engine initialize with empty project
-	if (project)
+	std::shared_ptr<Project> project = std::make_shared<Project>();
+	//@TODO: Find project on runtime mode(package) and editor mode(.ugproject). By default, the engine opens the blank project
+
+	// Hardcoded the searching to Samples/Blank/Blank.mproj
+	std::filesystem::path projectFile;
+	if (const char* basePath = SDL_GetBasePath())
 	{
-		Project::SetActive(project);
+		std::filesystem::path directory = reinterpret_cast<const char8_t*>(basePath);
+		for (; directory != directory.parent_path(); directory = directory.parent_path())
+		{
+			const std::filesystem::path candidate = directory / "Samples" / projectPath / std::format("{}.mproj", projectPath);
+			if (FileSystem::Exists(candidate))
+			{
+				projectFile = candidate;
+				break;
+			}
+		}
+	}
+
+	ProjectSerializer serializer(project);
+	if (!projectFile.empty() && serializer.Deserialize(projectFile))
+	{
+		std::println("Opened project '{}'", project->GetConfig().Name);
 	}
 	else
 	{
-		std::print("We dont have a project initialize");
+		std::println("Could not open project '{}', using an empty project", projectPath);
 	}
+	std::fflush(stdout);
+
+	Project::SetActive(project);
 }
