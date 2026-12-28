@@ -44,6 +44,8 @@ public class EngineProject : Project
         conf.AddPrivateDependency<SDL3Project>(target);
         conf.LibraryFiles.Add("user32.lib", "gdi32.lib", "winmm.lib", "imm32.lib", "ole32.lib", "oleaut32.lib", "version.lib", "setupapi.lib", "advapi32.lib", "shell32.lib", "gameinput.lib");
         conf.AddPrivateDependency<DirectX12Project>(target);
+        conf.AddPrivateDependency<ChocProject>(target);
+        conf.AddPrivateDependency<NFDExtendedProject>(target);
         conf.AddPrivateDependency<GLMProject>(target);
 
         // Platform defines for the multi-platform entry point (Launch.cpp).
