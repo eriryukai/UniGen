@@ -28,6 +28,10 @@ public:
 	void Close();
 
 	Window* GetWindow()const { return m_Window.get(); }
+
+	// Project API
+	void OpenProject();
+
 private:
 	ApplicationSpecification m_Specification;
 	static Application* s_Instance;

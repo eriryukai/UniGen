@@ -2,6 +2,9 @@
 #include "OS/Window/Window.h"
 #include "RHI/Renderer.h"
 #include <chrono>
+#include "Project/Project.h"
+#include "Project/ProjectSerializer.h"
+#include <print>
 
 Application* Application::s_Instance = nullptr;
 
@@ -21,6 +24,8 @@ Application::~Application()
 
 void Application::Initialize()
 {
+	OpenProject();
+
 	WindowSpecification WindowSpec;
 	WindowSpec.Title = GetSpecification().WindowTitle;
 	WindowSpec.Width = GetSpecification().WindowWidth;
@@ -69,9 +74,24 @@ void Application::Uninitialize()
 {
 	m_Renderer.reset();
 	m_Window.reset();
+	Project::SetActive(nullptr);
 }
 
 void Application::Close()
 {
 	bIsApplicationRunning = false;
+}
+
+void Application::OpenProject()
+{
+	std::shared_ptr<Project> project = std::make_unique<Project>();
+	//@TODO: Find project on runtime mode(package) and editor mode(.ugproject). By default, the engine initialize with empty project
+	if (project)
+	{
+		Project::SetActive(project);
+	}
+	else
+	{
+		std::print("We dont have a project initialize");
+	}
 }
