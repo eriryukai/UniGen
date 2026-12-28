@@ -281,3 +281,29 @@ public class DirectX12Project : Project
         conf.LibraryFiles.Add("d3dcompiler.lib");
     }
 }
+
+[Export]
+public class GLMProject : Project
+{
+    public GLMProject()
+    {
+        Name = "GLM";
+
+        SourceFilesExtensions.Clear();
+        IsFileNameToLower = false;
+        IsTargetFileNameToLower = false;
+
+        AddTargets(new Target(
+            Platform.win64,
+            DevEnv.vs2026,
+            Optimization.Debug | Optimization.Release | Optimization.Retail
+        ));
+    }
+
+    [Configure]
+    public void ConfigureAll(Configuration conf, Target target)
+    {
+        conf.SolutionFolder = "ThirdParty";
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\glm");
+    }
+}

@@ -1,4 +1,6 @@
 #include "Application.h"
+#include "OS/Window/Window.h"
+#include "RHI/Renderer.h"
 #include <chrono>
 
 Application* Application::s_Instance = nullptr;
@@ -29,6 +31,13 @@ void Application::Initialize()
 	{
 		Close();
 	}
+
+	m_Renderer = std::make_unique<Renderer>();
+	if (!m_Renderer)
+	{
+		return;
+	}
+	m_Renderer->Initialize();
 }
 
 void Application::Tick()
@@ -47,11 +56,18 @@ void Application::Tick()
 		{
 			Close();
 		}
+
+		m_Renderer->BeginRender();
+		m_Renderer->DrawTriangle();
+		m_Renderer->EndRender();
+		m_Renderer->Present();
+		m_Renderer->Flip();
 	}
 }
 
 void Application::Uninitialize()
 {
+	m_Renderer.reset();
 	m_Window.reset();
 }
 
