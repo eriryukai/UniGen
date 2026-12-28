@@ -283,6 +283,73 @@ public class DirectX12Project : Project
 }
 
 [Export]
+public class ChocProject : Project
+{
+    public ChocProject()
+    {
+        Name = "Choc";
+
+        SourceFilesExtensions.Clear();
+        IsFileNameToLower = false;
+        IsTargetFileNameToLower = false;
+
+        AddTargets(new Target(
+            Platform.win64,
+            DevEnv.vs2026,
+            Optimization.Debug | Optimization.Release | Optimization.Retail
+        ));
+    }
+
+    [Configure]
+    public void ConfigureAll(Configuration conf, Target target)
+    {
+        conf.SolutionFolder = "ThirdParty";
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]");
+    }
+}
+
+[Generate]
+public class NFDExtendedProject : Project
+{
+    public NFDExtendedProject()
+    {
+        Name = "NFD-Extended";
+        SourceRootPath = @"[project.SharpmakeCsPath]\nativefiledialog-extended\src";
+        SourceFilesExtensions.Clear();
+        SourceFiles.AddRange(new[]
+        {
+            @"nfd_win.cpp",
+            @"include\nfd.h", @"include\nfd.hpp"
+        });
+        IsFileNameToLower = false;
+        IsTargetFileNameToLower = false;
+        AddTargets(new Target(
+            Platform.win64,
+            DevEnv.vs2026,
+            Optimization.Debug | Optimization.Release | Optimization.Retail
+        ));
+    }
+
+    [Configure]
+    public void ConfigureAll(Configuration conf, Target target)
+    {
+        conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
+        conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
+        conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
+        conf.SolutionFolder = "ThirdParty";
+        conf.Output = Configuration.OutputType.Lib;
+
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\nativefiledialog-extended\src\include");
+
+        conf.Options.Add(Options.Vc.Compiler.CppLanguageStandard.Latest);
+        conf.Options.Add(Options.Vc.Compiler.Exceptions.Enable);
+        conf.Defines.Add("WIN32_LEAN_AND_MEAN");
+        conf.Defines.Add("NOMINMAX");
+    }
+}
+
+[Export]
 public class GLMProject : Project
 {
     public GLMProject()
