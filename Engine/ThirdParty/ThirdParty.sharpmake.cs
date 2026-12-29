@@ -374,3 +374,44 @@ public class GLMProject : Project
         conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\glm");
     }
 }
+
+[Generate]
+public class YamlCppProject : Project
+{
+    public YamlCppProject()
+    {
+        Name = "yaml-cpp";
+        SourceRootPath = @"[project.SharpmakeCsPath]\yaml-cpp\src";
+        IsFileNameToLower = false;
+        IsTargetFileNameToLower = false;
+        AddTargets(new Target(
+            Platform.win64,
+            DevEnv.vs2026,
+            Optimization.Debug | Optimization.Release | Optimization.Retail
+        ));
+    }
+
+    [Configure]
+    public void ConfigureAll(Configuration conf, Target target)
+    {
+        conf.SolutionFolder = "ThirdParty";
+        conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
+        conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
+        conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
+
+        conf.Output = Configuration.OutputType.Lib;
+
+        conf.IncludePaths.Add(@"[project.SharpmakeCsPath]\yaml-cpp\include");
+
+        conf.Defines.Add("YAML_CPP_STATIC_DEFINE");
+        conf.ExportDefines.Add("YAML_CPP_STATIC_DEFINE");
+
+        // yaml-cpp reports malformed documents and missing keys by throwing.
+        conf.Options.Add(Options.Vc.Compiler.Exceptions.Enable);
+        conf.Options.Add(Options.Vc.Compiler.CppLanguageStandard.CPP20);
+        conf.Options.Add(Options.Vc.General.WarningLevel.Level3);
+        conf.Options.Add(Options.Vc.General.PlatformToolset.v145);
+        conf.Defines.Add("_CRT_SECURE_NO_WARNINGS");
+    }
+}

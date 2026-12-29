@@ -56,6 +56,7 @@ public class EngineProject : Project
         conf.AddPrivateDependency<ChocProject>(target);
         conf.AddPrivateDependency<NFDExtendedProject>(target);
         conf.AddPrivateDependency<GLMProject>(target);
+        conf.AddPrivateDependency<YamlCppProject>(target);
 
         // Platform defines for the multi-platform entry point (Launch.cpp).
         if (target.Platform == Platform.win64)
