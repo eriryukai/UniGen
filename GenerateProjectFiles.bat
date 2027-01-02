@@ -5,7 +5,7 @@ set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 
 set "SHARPMAKE_DIR=%ROOT%\Engine\ThirdParty\Sharpmake"
-set "SHARPMAKE_EXE=%SHARPMAKE_DIR%\Sharpmake.Application\bin\Release\net8.0\Sharpmake.Application.exe"
+set "SHARPMAKE_EXE=%SHARPMAKE_DIR%\Sharpmake.Application\bin\Release\net11.0\Sharpmake.Application.exe"
 set "MAIN_SCRIPT=%ROOT%\UniGen.sharpmake.cs"
 set "RC=0"
 
@@ -15,9 +15,8 @@ if not exist "%SHARPMAKE_EXE%" (
     if errorlevel 1 (
         echo.
         echo [ERROR] 'dotnet' was not found on PATH.
-        echo Sharpmake targets .NET 8 and the Yotsuba shader compiler targets .NET 10.
-        echo A .NET SDK 10 or newer builds both. Install one of:
-        echo   winget install Microsoft.DotNet.SDK.10
+        echo Sharpmake targets .NET 11 and the Yotsuba shader compiler targets .NET 10.
+        echo .NET SDK 11 or newer builds both. Install it with:
         echo   winget install Microsoft.DotNet.SDK.11
         echo or add a .NET SDK component via the Visual Studio Installer.
         echo.
