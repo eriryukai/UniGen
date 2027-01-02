@@ -23,6 +23,7 @@ public class EditorProject : CSharpProject
     {
         conf.SolutionFolder = "Editor";
         conf.ProjectFileName = "[project.Name]";
+        conf.AllowUpperPath = true;
         conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
         conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
         conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";

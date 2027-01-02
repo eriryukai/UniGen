@@ -233,6 +233,7 @@ public class SDL3Project : Project
     {
         conf.SolutionFolder = "ThirdParty";
         conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.AllowUpperPath = true;
         conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
         conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
         conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
@@ -334,6 +335,7 @@ public class NFDExtendedProject : Project
     public void ConfigureAll(Configuration conf, Target target)
     {
         conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.AllowUpperPath = true;
         conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
         conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
         conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
@@ -396,6 +398,7 @@ public class YamlCppProject : Project
     {
         conf.SolutionFolder = "ThirdParty";
         conf.ProjectFileName = "[project.Name]_[target.Platform]";
+        conf.AllowUpperPath = true;
         conf.ProjectPath = @"[project.SharpmakeCsPath]\..\Intermediate\ProjectFiles";
         conf.TargetPath = @"[project.SharpmakeCsPath]\..\Binaries\[target.Platform]\[conf.Name]";
         conf.IntermediatePath = @"[project.SharpmakeCsPath]\..\Intermediate\Build\[project.Name]\[target.Platform]\[conf.Name]";
